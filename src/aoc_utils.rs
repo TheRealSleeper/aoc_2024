@@ -72,6 +72,74 @@ impl Args {
     }
 }
 
+/// 2D coordinate with max value for each dimension (0 assumed as minimum)
+#[derive(Clone, Copy)]
+struct Coord {
+    x: usize,
+    y: usize,
+    max_x: usize,
+    max_y: usize,
+}
+
+impl Coord {
+    /// Checks moving one step in the given direction is valid
+    fn check_dir(&self, dir: Direction) -> bool {
+        match dir {
+            Direction::Left => self.x > 0,
+            Direction::Right => self.x < self.max_x,
+            Direction::Up => self.y > 0,
+            Direction::Down => self.y < self.max_y,
+        }
+    }
+
+    /// Returns the ```Coord``` for the poisition one step in the given direction, if valid
+    fn pos_neighbor(&self, dir: Direction) -> Option<Self> {
+        if !self.check_dir(dir) {
+            None
+        } else {
+            Some(match dir {
+                Direction::Left => Coord {
+                    x: self.x - 1,
+                    y: self.y,
+                    max_x: self.max_x,
+                    max_y: self.max_y,
+                },
+                Direction::Right => Coord {
+                    x: self.x + 1,
+                    y: self.y,
+                    max_x: self.max_x,
+                    max_y: self.max_y,
+                },
+                Direction::Up => Coord {
+                    x: self.x,
+                    y: self.y - 1,
+                    max_x: self.max_x,
+                    max_y: self.max_y,
+                },
+                Direction::Down => Coord {
+                    x: self.x,
+                    y: self.y + 1,
+                    max_x: self.max_x,
+                    max_y: self.max_y,
+                },
+            })
+        }
+    }
+}
+
+impl<T> Index<Coord> for Vec<Vec<T>> {
+    type Output = T;
+    fn index(&self, index: Coord) -> &Self::Output {
+        self.index(index.y).index(index.x)
+    }
+}
+
+impl<T> IndexMut<Coord> for Vec<Vec<T>> {
+    fn index_mut(&mut self, index: Coord) -> &mut Self::Output {
+        self.index_mut(index.y).index_mut(index.x)
+    }
+}
+
 /// 2D grid object with easy bounds checking
 #[derive(Clone, Debug)]
 pub struct Grid<T> {
