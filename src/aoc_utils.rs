@@ -73,7 +73,7 @@ impl Args {
 }
 
 /// 2D coordinate with max value for each dimension (0 assumed as minimum)
-#[derive(Clone, Copy)]
+#[derive(Clone, Copy, Hash, PartialEq, Eq)]
 pub struct Coord {
     pub x: usize,
     pub y: usize,
@@ -148,7 +148,7 @@ pub struct Grid<T> {
     data: Vec<Vec<T>>,
 }
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
 pub enum Direction {
     Up,
     Down,
