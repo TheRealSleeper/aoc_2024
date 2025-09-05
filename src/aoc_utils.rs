@@ -74,16 +74,16 @@ impl Args {
 
 /// 2D coordinate with max value for each dimension (0 assumed as minimum)
 #[derive(Clone, Copy)]
-struct Coord {
-    x: usize,
-    y: usize,
-    max_x: usize,
-    max_y: usize,
+pub struct Coord {
+    pub x: usize,
+    pub y: usize,
+    pub max_x: usize,
+    pub max_y: usize,
 }
 
 impl Coord {
     /// Checks moving one step in the given direction is valid
-    fn check_dir(&self, dir: Direction) -> bool {
+    pub fn check_dir(&self, dir: Direction) -> bool {
         match dir {
             Direction::Left => self.x > 0,
             Direction::Right => self.x < self.max_x,
@@ -93,7 +93,7 @@ impl Coord {
     }
 
     /// Returns the ```Coord``` for the poisition one step in the given direction, if valid
-    fn pos_neighbor(&self, dir: Direction) -> Option<Self> {
+    pub fn pos_neighbor(&self, dir: Direction) -> Option<Self> {
         if !self.check_dir(dir) {
             None
         } else {
@@ -156,14 +156,60 @@ pub enum Direction {
     Right,
 }
 
+impl Direction {
+    /// Returns direction to the left
+    pub fn left(&self) -> Direction {
+        match self {
+            Self::Down => Self::Right,
+            Self::Up => Self::Left,
+            Self::Right => Self::Up,
+            Self::Left => Self::Down,
+        }
+    }
+
+    /// Returns direction to the right
+    pub fn right(&self) -> Direction {
+        match self {
+            Self::Down => Self::Left,
+            Self::Up => Self::Right,
+            Self::Right => Self::Down,
+            Self::Left => Self::Up,
+        }
+    }
+
+    /// Turns left in place
+    pub fn left_mut(&mut self) {
+        *self = match self {
+            Self::Down => Self::Right,
+            Self::Up => Self::Left,
+            Self::Right => Self::Up,
+            Self::Left => Self::Down,
+        };
+    }
+
+    /// Turns right in place
+    pub fn right_mut(&mut self) {
+        *self = match self {
+            Self::Down => Self::Left,
+            Self::Up => Self::Right,
+            Self::Right => Self::Down,
+            Self::Left => Self::Up,
+        };
+    }
+}
+
 impl std::fmt::Display for Direction {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        write!(f, "{}", match self {
-            Direction::Down => "Down", 
-            Direction::Left => "Left", 
-            Direction::Right => "Right", 
-            Direction::Up => "Up"
-        })
+        write!(
+            f,
+            "{}",
+            match self {
+                Direction::Down => "Down",
+                Direction::Left => "Left",
+                Direction::Right => "Right",
+                Direction::Up => "Up",
+            }
+        )
     }
 }
 

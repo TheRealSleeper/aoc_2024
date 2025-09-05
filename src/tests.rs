@@ -1,8 +1,14 @@
+fn test(func: fn(&str) -> isize, answer: isize, path: &str) {
+    assert_eq!(
+        func(&std::fs::read_to_string(path).expect("Unable to read file")),
+        answer
+    );
+}
+
 #[test]
 fn test1() {
-    const ANSWER1: isize = 0;
-    let sample1 = std::fs::read_to_string("sample1.txt").expect("Unable to read file");
-    assert_eq!(super::part1(&sample1), ANSWER1);
+    test(super::part1, 7036, "sample1.txt");
+    test(super::part1, 11048, "sample2.txt");
 }
 
 #[test]
